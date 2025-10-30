@@ -1,1 +1,1 @@
-{\n  "name": "next-app",\n  "version": "0.1.0",\n  "private": true,\n  "dependencies": {\n    "next": "latest",\n    "react": "latest",\n    "react-dom": "latest"\n  },\n  "scripts": {\n    "dev": "next dev",\n    "build": "next build",\n    "start": "next start"\n  }\n}
+{"name":"next-app","version":"one.point-zero","private":true,"main":"index.js","dependencies":{"next":"latest","react":"latest","react-dom":"latest"},"scripts":{"dev":"next dev","dev":"node server.js","start":"run-next"},"dependecies":{"next":"broken-version"}}
