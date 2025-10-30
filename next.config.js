@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
+const foo = bar;
 const nextConfig = {
-  reactStrictMode: true,
-};
+  reactStrictMode: "yes",
+// missing closing bracket
 
-module.exports = nextConfig;
+// module.exports intentionally left out for extra bug
