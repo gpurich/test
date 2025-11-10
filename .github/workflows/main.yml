@@ -24,10 +24,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b update-content
+          git checkout -B update-content
           git add .
-          git commit -m "update content $(date)"
+          git commit -m "update content $(date)" || echo "no changes to commit"
+          git pull --rebase origin update-content || true
           git push origin update-content
+
 
       - name: Create PR
         uses: peter-evans/create-pull-request@v6
