@@ -1,0 +1,39 @@
+name: create pull request
+
+on:
+  workflow_dispatch: # or push, schedule, etc.
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # required to push commits
+      pull-requests: write   # required to open PRs
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Make changes
+        run: |
+          echo "new content $(date)" >> newfile.txt
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b update-content
+          git add .
+          git commit -m "update content $(date)"
+          git push origin update-content
+
+      - name: Create PR
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: update-content
+          title: "Automated content update"
+          body: "This PR was created automatically by GitHub Actions."
+          base: main
