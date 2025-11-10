@@ -24,12 +24,25 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B update-content
+      
+          # ensure we’re on an up-to-date main
+          git fetch origin main
+          git checkout main
+          git pull origin main
+      
+          # create or update branch
+          git fetch origin update-content || true
+          git checkout -B update-content origin/update-content || git checkout -b update-content
+      
+          # add and commit changes (ignore if nothing to commit)
           git add .
           git commit -m "update content $(date)" || echo "no changes to commit"
+      
+          # rebase on remote branch (ignore if not needed)
           git pull --rebase origin update-content || true
-          git push origin update-content
-
+      
+          # push changes (force-with-lease is safe)
+          git push --force-with-lease origin update-content
 
       - name: Create PR
         uses: peter-evans/create-pull-request@v6
